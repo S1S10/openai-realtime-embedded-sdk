@@ -4,6 +4,18 @@
 // uncomment this if you want to handshake with a aiortc
 // #define CONFIG_DTLS_USE_ECDSA 1
 
+#ifndef CONFIG_KEEPALIVE_TIMEOUT
+#define CONFIG_KEEPALIVE_TIMEOUT 10000
+#endif
+
+#ifndef CONFIG_AUDIO_DURATION
+#define CONFIG_AUDIO_DURATION 20
+#endif
+
+#ifndef CONFIG_VIDEO_BUFFER_SIZE
+#define CONFIG_VIDEO_BUFFER_SIZE 1
+#endif
+
 #define SCTP_MTU (1200)
 #define CONFIG_MTU (1300)
 

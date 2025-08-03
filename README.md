@@ -23,22 +23,18 @@ You can get a ESP32S3 for much less money on eBay/AliExpress.
 
 Select the target board.
 
-* CoreS3 (SE) - `export SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.cores3"`
-* AtomS3    (with Atomic Speaker and PDM Microphone Unit) - `export SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.atoms3"`
-* Atom Lite (with Atomic Speaker and PDM Microphone Unit) - `export SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.atom_lite"`
+* CoreS3 - `export SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.cores3"`
 
 Call `set-target` with the platform you are targetting. Today only `linux`, `esp32` and `esp32s3` are supported.
 
-* ESP32 targets   : Atom Lite
-    * `idf.py set-target esp32`
-
-* ESP32-S3 targets: CoreS3 (SE), AtomS3
+* ESP32-S3 targets: CoreS3
     * `idf.py set-target esp32s3`
 
 Note that to change the target, you have to remove the build directory. 
 
-Configure device specific settings. None needed at this time
+Configure device specific settings. Please check carefully.
 * `idf.py menuconfig`
+*  (`cp sdkconfig.defaults.cores3 sdkconfig.defaults`)
 
 If you want to use WiFi provisioning via SoftAP and OpenAI API configuration via Web UI interface, enable `CONFIG_USE_WIFI_PROVISIONING_SOFTAP`
 
@@ -50,6 +46,9 @@ Build
 
 If you built for `esp32` or `esp32s3` run the following to flash to the device
 * `idf.py flash`
+
+Also, if you want to check the operation while checking the log, please start it as follows.
+* `idf.py monitor`
 
 If you built for `linux` you can run the binary directly
 * `./build/src.elf`
@@ -90,13 +89,6 @@ You can convert the received audio data by using `ffmpeg` like this.
 ffmpeg -y -f s16le -ar 8k -ac 1 -i audio_input.pcm audio_input.wav
 ffmpeg -y -f s16le -ar 8k -ac 1 -i audio_output.pcm audio_output.wav
 ```
-
-## Pre-built binaries
-
-Pre-built binaries for some boards are also provided via GitHub release page or M5Burner.
-You can download the pre-built binaries from the Releases page of this repository.
-
-https://github.com/ciniml/openai-realtime-embedded-sdk/releases/
 
 ## Wi-Fi provisioning via Espressif SoftAP provisioning tool
 
@@ -146,6 +138,4 @@ After Wi-Fi connection is established, you can access to the configuration page 
 
 For some devices, you can trigger to reset the WiFi and OpenAI API configuration by pressing a button while booting.
 
-* AtomS3: Press the screen button while booting.
-* Atom Lite: Press the top button while booting.
-* CoreS3 (SE): No configuration reset button. To reset the configuration, reprogram the firmware.
+* CoreS3: No configuration reset button. To reset the configuration, reprogram the firmware.
